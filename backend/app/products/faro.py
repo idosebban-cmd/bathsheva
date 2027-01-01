@@ -141,4 +141,5 @@ PRODUCT = Product(
              "behind the windows. One body per part. The battery, boards, LEDs and dimmer are placeholders showing space and "
              "position. Tick \"Lights on\" to see it lit.",
     mass_part="weight_plate",
+    print_sets=(("resin", "resin-print/faro"),),
 )

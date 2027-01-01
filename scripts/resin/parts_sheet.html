@@ -1,0 +1,62 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Faro resin parts</title>
+<style>
+ body { margin: 0; background: #fff; font-family: "DejaVu Sans", Arial, sans-serif; }
+ #head { padding: 18px 28px 6px; } h1 { font-size: 26px; margin: 0 0 4px; } #sub { color: #555; font-size: 15px; }
+ #grid { display: grid; grid-template-columns: repeat(var(--cols), var(--cell)); gap: 10px; padding: 10px 28px 28px; }
+ .cell { border: 1px solid #ccc; border-radius: 6px; overflow: hidden; background: #f6f6f4; }
+ .cell canvas { display: block; }
+ .lab { padding: 8px 10px; background: #fff; border-top: 1px solid #ddd; font-size: 14px; line-height: 1.35; }
+ .lab b { font-size: 16px; } .file { font-family: "DejaVu Sans Mono", monospace; font-size: 12.5px; color: #333; }
+ .qty { float: right; font-weight: bold; }
+</style>
+<script type="importmap">{"imports": {"three": "/frontend/node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<div id="head"><h1 id="title"></h1><div id="sub"></div></div><div id="grid"></div>
+<script type="module">
+import * as THREE from "three";
+import { STLLoader } from "/frontend/node_modules/three/examples/jsm/loaders/STLLoader.js";
+const params = new URLSearchParams(location.search);
+const manifest = await (await fetch(params.get("manifest"))).json();
+const base = params.get("manifest").replace(/[^/]*$/, "");
+const items = manifest[params.get("key") || "parts"];
+const cell = +(params.get("cell") || 300), cols = +(params.get("cols") || 5);
+document.documentElement.style.setProperty("--cell", cell + "px");
+document.documentElement.style.setProperty("--cols", cols);
+document.getElementById("title").textContent = params.get("title") || "Faro resin reprint: print parts";
+document.getElementById("sub").textContent = params.get("sub") || "";
+const loader = new STLLoader();
+const colours = manifest.colours || {};
+for (const it of items) {
+  const div = document.createElement("div"); div.className = "cell";
+  const canvas = document.createElement("canvas"); canvas.width = cell * 2; canvas.height = cell * 2;
+  canvas.style.width = cell + "px"; canvas.style.height = cell + "px";
+  div.appendChild(canvas);
+  const lab = document.createElement("div"); lab.className = "lab";
+  const s = it.size_mm.map(v => v.toFixed(1)).join(" × ");
+  lab.innerHTML = `<span class="qty">× ${it.qty ?? 1}</span><b>${it.name ?? it.body}</b><br><span class="file">${it.file.split("/").pop()}</span><br>${s} mm`;
+  div.appendChild(lab); document.getElementById("grid").appendChild(div);
+  const geo = loader.parse(await (await fetch(base + it.file)).arrayBuffer());
+  geo.computeBoundingBox(); const bb = geo.boundingBox; const c = new THREE.Vector3(); bb.getCenter(c);
+  geo.translate(-c.x, -c.y, -c.z);
+  const size = new THREE.Vector3(); bb.getSize(size); const R = size.length() / 2;
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+  renderer.setClearColor(0xf6f6f4);
+  const scene = new THREE.Scene();
+  const col = new THREE.Color(colours[it.key] || "#b9b4a8");
+  const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: col, flatShading: true, roughness: 0.55, metalness: 0.0,
+    transparent: (it.key || "").match(/glass|sleeve|former/) ? true : false, opacity: 0.85 }));
+  mesh.rotation.x = -Math.PI / 2;  // STL Z up -> three Y up
+  scene.add(mesh);
+  scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 1.6));
+  const d1 = new THREE.DirectionalLight(0xffffff, 1.8); d1.position.set(1, 1.4, 1.2); scene.add(d1);
+  const d2 = new THREE.DirectionalLight(0xffffff, 0.6); d2.position.set(-1.2, 0.3, -0.8); scene.add(d2);
+  const cam = new THREE.PerspectiveCamera(30, 1, R / 50, R * 20);
+  const dist = R / Math.sin(THREE.MathUtils.degToRad(15)) * 1.05;
+  const dir = new THREE.Vector3(0.62, 0.42, 0.9).normalize();
+  cam.position.copy(dir.multiplyScalar(dist)); cam.lookAt(0, 0, 0);
+  renderer.render(scene, cam);
+  geo.dispose(); renderer.dispose();
+}
+document.body.dataset.done = "1";
+</script></body></html>

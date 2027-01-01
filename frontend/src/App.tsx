@@ -9,6 +9,7 @@ import BomPage from "./pages/BomPage";
 import ManufacturingPage from "./pages/ManufacturingPage";
 import CostDownPage from "./pages/CostDownPage";
 import FactoryPackPage from "./pages/FactoryPackPage";
+import PrintPartsPage from "./pages/PrintPartsPage";
 import DfmPage from "./pages/DfmPage";
 import RevisionsPage from "./pages/RevisionsPage";
 import RevisionView from "./pages/RevisionView";
@@ -49,6 +50,7 @@ export default function App() {
           <Route path="cost-down" element={<CostDownPage />} />
           <Route path="dfm" element={<DfmPage />} />
           <Route path="factory-pack" element={<FactoryPackPage />} />
+          <Route path="print-parts" element={<PrintPartsPage />} />
           <Route path="revisions" element={<RevisionsPage />} />
           <Route path="revisions/:number" element={<RevisionView />} />
         </Route>
