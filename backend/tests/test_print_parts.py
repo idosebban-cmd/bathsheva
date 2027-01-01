@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 
+import numpy as np
 import pytest
 from fastapi.testclient import TestClient
 
@@ -54,7 +55,7 @@ def test_unbuilt_set_and_products_without_one(client, tmp_path, monkeypatch):
 
 
 def test_real_faro_manifest_matches_the_files():
-    """The committed Faro resin set: every listed STL exists and is a binary STL of the stated triangle count."""
+    """The committed Faro resin set: every listed STL exists, has the stated triangle count and is watertight."""
     folder = pp.DOCS / "resin-print" / "faro"
     man_file = folder / "manifest.json"
     if not man_file.exists():
@@ -68,3 +69,17 @@ def test_real_faro_manifest_matches_the_files():
         assert len(data) == 84 + 50 * n, p["file"]
         if "triangles" in p:
             assert n == p["triangles"]
+        # watertight: after merging identical vertices every edge is shared by exactly two triangles, once in each
+        # direction (no gaps, holes, cracks or flipped triangles), and the enclosed volume matches the CAD's
+        rec = np.frombuffer(data[84:], dtype=np.dtype([("n", "<f4", 3), ("v", "<f4", (3, 3)), ("a", "<u2")]))
+        _, inv = np.unique(rec["v"].reshape(-1, 3), axis=0, return_inverse=True)
+        T = inv.reshape(-1, 3).astype(np.int64)
+        e = np.concatenate([T[:, [0, 1]], T[:, [1, 2]], T[:, [2, 0]]])
+        base = int(T.max()) + 1
+        _, directed = np.unique(e[:, 0] * base + e[:, 1], return_counts=True)
+        s_ = np.sort(e, axis=1)
+        _, undirected = np.unique(s_[:, 0] * base + s_[:, 1], return_counts=True)
+        assert (undirected == 2).all() and (directed == 1).all(), p["file"]
+        tri = rec["v"].astype(np.float64)
+        vol = np.einsum("ij,ij->i", tri[:, 0], np.cross(tri[:, 1], tri[:, 2])).sum() / 6000
+        assert abs(vol - p["volume_ml"]) < 0.1 + 0.002 * p["volume_ml"], p["file"]

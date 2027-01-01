@@ -1181,15 +1181,16 @@ def light_check(m: ResinModel | None = None, n_dirs: int = 1500, leds: int = 9) 
     tris = np.concatenate([triangles(Shape.cast(Compound([s]).wrapped), 0.05, 0.3) for s in opaque])
     v0, e1, e2 = tris[:, 0], tris[:, 1] - tris[:, 0], tris[:, 2] - tris[:, 0]
     gold = math.pi * (3 - math.sqrt(5))
-    dirs = np.array([[math.cos(gold * i) * math.sqrt(1 - (1 - 2 * (i + 0.5) / n_dirs) ** 2),
-                      math.sin(gold * i) * math.sqrt(1 - (1 - 2 * (i + 0.5) / n_dirs) ** 2),
+    dirs = np.array([[math.cos(gold * i + 0.37) * math.sqrt(1 - (1 - 2 * (i + 0.5) / n_dirs) ** 2),
+                      math.sin(gold * i + 0.37) * math.sqrt(1 - (1 - 2 * (i + 0.5) / n_dirs) ** 2),
                       1 - 2 * (i + 0.5) / n_dirs] for i in range(n_dirs)])
     led_pts = m.info["leds"]
     step = max(1, len(led_pts) // leds)
     sources = [np.array([p.X, p.Y, p.Z]) for p in led_pts[::step]]
     # rays leaving the puck: from just above its top face (light that goes down is blocked by the puck itself)
     pz = m.extras["led_puck"].bounding_box().max.Z
-    sources_puck = [np.array([0.0, 0.0, pz + 0.3]), np.array([15.0, 0.0, pz + 0.3])]
+    # (turned 0.37 rad off the x axis: a ray exactly in a revolved part's seam plane can slip between its triangles)
+    sources_puck = [np.array([0.0, 0.0, pz + 0.3]), np.array([15.0 * math.cos(0.37), 15.0 * math.sin(0.37), pz + 0.3])]
     result = dict(rays=0, escaped=0, window=0, lantern=0, leaks=[])
     for src_list, tag in ((sources, "led"), (sources_puck, "puck")):
         for o in src_list:
