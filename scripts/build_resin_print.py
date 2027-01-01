@@ -271,7 +271,7 @@ def main() -> None:
     print(f"built in {time.time() - t0:.0f}s", flush=True)
     results_file = OUT / "checks.json"
     results = json.loads(results_file.read_text()) if results_file.exists() else {}
-    if "--skip-stl" not in sys.argv:
+    if "--skip-stl" not in sys.argv and "--docs" not in sys.argv:
         results.update(export_all(m))
         results_file.write_text(json.dumps(results, indent=1, default=str))
     if "--only-stl" in sys.argv:
