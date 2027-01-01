@@ -1,0 +1,913 @@
+{
+ "parts": [
+  {
+   "key": "base",
+   "name": "Base",
+   "file": "stl/faro_resin_base.stl",
+   "qty": 1,
+   "size_mm": [
+    113.0,
+    113.0,
+    27.0
+   ],
+   "volume_ml": 68.1,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "gloss black, clear coat",
+   "mesh": {
+    "triangles": 171906,
+    "turn_max": 2.91967,
+    "turn_p95": 1.42862,
+    "turn_median": 0.47647,
+    "dev_max": 0.00489,
+    "dev_p99": 0.00289,
+    "over_tolerance": 0,
+    "points_checked": 634648,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "base_plate",
+   "name": "Bottom plate",
+   "file": "stl/faro_resin_base_plate.stl",
+   "qty": 1,
+   "size_mm": [
+    108.6,
+    108.6,
+    3.0
+   ],
+   "volume_ml": 21.8,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "none (under the felt)",
+   "mesh": {
+    "triangles": 14700,
+    "turn_max": 2.02051,
+    "turn_p95": 2.02051,
+    "turn_median": 0.32342,
+    "dev_max": 0.00249,
+    "dev_p99": 0.00249,
+    "over_tolerance": 0,
+    "points_checked": 45504,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "nameplate",
+   "name": "Nameplate",
+   "file": "stl/faro_resin_nameplate.stl",
+   "qty": 1,
+   "size_mm": [
+    36.8,
+    11.1,
+    11.3
+   ],
+   "volume_ml": 0.9,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass; lettering filled black",
+   "mesh": {
+    "triangles": 8670,
+    "turn_max": 1.42857,
+    "turn_p95": 1.42857,
+    "turn_median": 0.64763,
+    "dev_max": 0.00013,
+    "dev_p99": 0.00013,
+    "over_tolerance": 0,
+    "points_checked": 4280,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "band_cream",
+   "name": "Cream band",
+   "file": "stl/faro_resin_band_cream.stl",
+   "qty": 1,
+   "size_mm": [
+    97.0,
+    97.0,
+    9.0
+   ],
+   "volume_ml": 13.5,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "cream gloss",
+   "mesh": {
+    "triangles": 87756,
+    "turn_max": 2.92145,
+    "turn_p95": 1.76041,
+    "turn_median": 0.5322,
+    "dev_max": 0.00489,
+    "dev_p99": 0.00317,
+    "over_tolerance": 0,
+    "points_checked": 340228,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "band_red",
+   "name": "Red band",
+   "file": "stl/faro_resin_band_red.stl",
+   "qty": 1,
+   "size_mm": [
+    92.0,
+    92.0,
+    47.4
+   ],
+   "volume_ml": 46.2,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "oxblood red gloss",
+   "mesh": {
+    "triangles": 35526,
+    "turn_max": 2.91051,
+    "turn_p95": 1.67657,
+    "turn_median": 0.34031,
+    "dev_max": 0.00488,
+    "dev_p99": 0.00487,
+    "over_tolerance": 0,
+    "points_checked": 110596,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "knob",
+   "name": "Knob",
+   "file": "stl/faro_resin_knob.stl",
+   "qty": 1,
+   "size_mm": [
+    20.0,
+    19.4,
+    20.0
+   ],
+   "volume_ml": 2.5,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass (emblem groove left matte)",
+   "mesh": {
+    "triangles": 112622,
+    "turn_max": 2.14093,
+    "turn_p95": 1.42858,
+    "turn_median": 0.2049,
+    "dev_max": 0.00031,
+    "dev_p99": 0.00016,
+    "over_tolerance": 0,
+    "points_checked": 366832,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "tower",
+   "name": "Tower",
+   "file": "stl/faro_resin_tower.stl",
+   "qty": 1,
+   "size_mm": [
+    86.1,
+    86.1,
+    128.0
+   ],
+   "volume_ml": 77.2,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "cream gloss outside; matte black inside",
+   "mesh": {
+    "triangles": 47192,
+    "turn_max": 2.91619,
+    "turn_p95": 1.78501,
+    "turn_median": 0.1264,
+    "dev_max": 0.0049,
+    "dev_p99": 0.00486,
+    "over_tolerance": 0,
+    "points_checked": 160128,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "sleeve",
+   "name": "Window sleeve",
+   "file": "stl/faro_resin_sleeve.stl",
+   "qty": 1,
+   "size_mm": [
+    79.3,
+    79.3,
+    106.5
+   ],
+   "volume_ml": 34.6,
+   "resin": "clear resin, sanded (frosted)",
+   "paint": "none",
+   "mesh": {
+    "triangles": 22182,
+    "turn_max": 1.83993,
+    "turn_p95": 1.83993,
+    "turn_median": 0.0,
+    "dev_max": 0.00488,
+    "dev_p99": 0.00486,
+    "over_tolerance": 0,
+    "points_checked": 84492,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "light_former",
+   "name": "Light former",
+   "file": "stl/faro_resin_light_former.stl",
+   "qty": 1,
+   "size_mm": [
+    20.0,
+    20.0,
+    111.8
+   ],
+   "volume_ml": 26.8,
+   "resin": "clear resin",
+   "paint": "none",
+   "mesh": {
+    "triangles": 17348,
+    "turn_max": 2.90023,
+    "turn_p95": 1.67045,
+    "turn_median": 0.3933,
+    "dev_max": 0.00473,
+    "dev_p99": 0.00154,
+    "over_tolerance": 0,
+    "points_checked": 39016,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "gallery",
+   "name": "Gallery and railing",
+   "file": "stl/faro_resin_gallery.stl",
+   "qty": 1,
+   "size_mm": [
+    90.0,
+    90.0,
+    29.7
+   ],
+   "volume_ml": 46.8,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass",
+   "mesh": {
+    "triangles": 782718,
+    "turn_max": 2.92207,
+    "turn_p95": 1.85964,
+    "turn_median": 0.41494,
+    "dev_max": 0.00489,
+    "dev_p99": 0.00238,
+    "over_tolerance": 0,
+    "points_checked": 3068720,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "lantern_floor",
+   "name": "Lantern floor",
+   "file": "stl/faro_resin_lantern_floor.stl",
+   "qty": 1,
+   "size_mm": [
+    50.4,
+    51.6,
+    3.0
+   ],
+   "volume_ml": 3.2,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass (top face only)",
+   "mesh": {
+    "triangles": 10470,
+    "turn_max": 2.02051,
+    "turn_p95": 2.02051,
+    "turn_median": 0.51183,
+    "dev_max": 0.00289,
+    "dev_p99": 0.00196,
+    "over_tolerance": 0,
+    "points_checked": 31488,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "lantern_frame",
+   "name": "Lantern frame",
+   "file": "stl/faro_resin_lantern_frame.stl",
+   "qty": 1,
+   "size_mm": [
+    55.0,
+    55.0,
+    45.3
+   ],
+   "volume_ml": 5.6,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass",
+   "mesh": {
+    "triangles": 6788,
+    "turn_max": 1.43033,
+    "turn_p95": 1.42857,
+    "turn_median": 0.6456,
+    "dev_max": 0.00351,
+    "dev_p99": 0.00214,
+    "over_tolerance": 0,
+    "points_checked": 13048,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "lantern_glass",
+   "name": "Lantern glass",
+   "file": "stl/faro_resin_lantern_glass.stl",
+   "qty": 1,
+   "size_mm": [
+    50.0,
+    50.0,
+    35.1
+   ],
+   "volume_ml": 6.5,
+   "resin": "clear resin, sanded (frosted)",
+   "paint": "none",
+   "mesh": {
+    "triangles": 2016,
+    "turn_max": 1.42857,
+    "turn_p95": 1.42857,
+    "turn_median": 0.71429,
+    "dev_max": 0.00194,
+    "dev_p99": 0.00194,
+    "over_tolerance": 0,
+    "points_checked": 4032,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "cap",
+   "name": "Cap",
+   "file": "stl/faro_resin_cap.stl",
+   "qty": 1,
+   "size_mm": [
+    71.0,
+    71.0,
+    42.2
+   ],
+   "volume_ml": 29.0,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "oxblood red gloss outside; matte black inside",
+   "mesh": {
+    "triangles": 254248,
+    "turn_max": 5.97935,
+    "turn_p95": 1.42863,
+    "turn_median": 0.60991,
+    "dev_max": 0.0049,
+    "dev_p99": 0.00351,
+    "over_tolerance": 0,
+    "points_checked": 1002608,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  },
+  {
+   "key": "finial",
+   "name": "Finial",
+   "file": "stl/faro_resin_finial.stl",
+   "qty": 1,
+   "size_mm": [
+    14.0,
+    14.0,
+    19.5
+   ],
+   "volume_ml": 1.6,
+   "resin": "tough resin, opaque (grey or black)",
+   "paint": "brass",
+   "mesh": {
+    "triangles": 30872,
+    "turn_max": 2.78838,
+    "turn_p95": 1.89148,
+    "turn_median": 1.05064,
+    "dev_max": 0.00286,
+    "dev_p99": 0.00165,
+    "over_tolerance": 0,
+    "points_checked": 117880,
+    "folds": 0,
+    "open_edges": 0,
+    "non_manifold_edges": 0
+   }
+  }
+ ],
+ "test_pieces": [
+  {
+   "test_piece": "TP1_pegs_and_down_spigot",
+   "body": "base_top",
+   "file": "test-pieces/TP1_pegs_and_down_spigot__base_top.stl",
+   "size_mm": [
+    113.0,
+    113.0,
+    8.0
+   ],
+   "volume_ml": 39.7,
+   "dev_max": 0.00433,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP1_pegs_and_down_spigot",
+   "body": "band_cream",
+   "file": "test-pieces/TP1_pegs_and_down_spigot__band_cream.stl",
+   "size_mm": [
+    97.0,
+    97.0,
+    9.0
+   ],
+   "volume_ml": 13.5,
+   "dev_max": 0.00489,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP1_pegs_and_down_spigot",
+   "body": "band_red_foot",
+   "file": "test-pieces/TP1_pegs_and_down_spigot__band_red_foot.stl",
+   "size_mm": [
+    92.0,
+    92.0,
+    12.4
+   ],
+   "volume_ml": 9.9,
+   "dev_max": 0.00489,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP2_up_spigot_sleeve_baffle",
+   "body": "band_red_top",
+   "file": "test-pieces/TP2_up_spigot_sleeve_baffle__band_red_top.stl",
+   "size_mm": [
+    87.2,
+    87.2,
+    13.0
+   ],
+   "volume_ml": 19.5,
+   "dev_max": 0.00327,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP2_up_spigot_sleeve_baffle",
+   "body": "tower_foot",
+   "file": "test-pieces/TP2_up_spigot_sleeve_baffle__tower_foot.stl",
+   "size_mm": [
+    86.1,
+    86.1,
+    15.0
+   ],
+   "volume_ml": 9.7,
+   "dev_max": 0.00489,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP2_up_spigot_sleeve_baffle",
+   "body": "sleeve_foot",
+   "file": "test-pieces/TP2_up_spigot_sleeve_baffle__sleeve_foot.stl",
+   "size_mm": [
+    79.3,
+    79.3,
+    15.0
+   ],
+   "volume_ml": 5.4,
+   "dev_max": 0.0049,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP2_up_spigot_sleeve_baffle",
+   "body": "light_former_foot",
+   "file": "test-pieces/TP2_up_spigot_sleeve_baffle__light_former_foot.stl",
+   "size_mm": [
+    20.0,
+    20.0,
+    21.8
+   ],
+   "volume_ml": 5.4,
+   "dev_max": 0.00391,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP3_spider_columns_gallery",
+   "body": "tower_top",
+   "file": "test-pieces/TP3_spider_columns_gallery__tower_top.stl",
+   "size_mm": [
+    68.1,
+    68.1,
+    19.0
+   ],
+   "volume_ml": 16.3,
+   "dev_max": 0.00489,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP3_spider_columns_gallery",
+   "body": "gallery_ring",
+   "file": "test-pieces/TP3_spider_columns_gallery__gallery_ring.stl",
+   "size_mm": [
+    90.0,
+    90.0,
+    16.3
+   ],
+   "volume_ml": 45.4,
+   "dev_max": 0.00489,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP4_lantern_floor_twist_lock",
+   "body": "lantern_frame_ring",
+   "file": "test-pieces/TP4_lantern_floor_twist_lock__lantern_frame_ring.stl",
+   "size_mm": [
+    55.0,
+    55.0,
+    9.3
+   ],
+   "volume_ml": 2.3,
+   "dev_max": 0.00351,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP4_lantern_floor_twist_lock",
+   "body": "lantern_floor",
+   "file": "test-pieces/TP4_lantern_floor_twist_lock__lantern_floor.stl",
+   "size_mm": [
+    50.4,
+    51.6,
+    3.0
+   ],
+   "volume_ml": 3.2,
+   "dev_max": 0.00289,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP4_lantern_floor_twist_lock",
+   "body": "gallery_seat",
+   "file": "test-pieces/TP4_lantern_floor_twist_lock__gallery_seat.stl",
+   "size_mm": [
+    68.0,
+    68.0,
+    7.0
+   ],
+   "volume_ml": 11.0,
+   "dev_max": 0.00248,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP5_cap_bayonet",
+   "body": "lantern_frame_top",
+   "file": "test-pieces/TP5_cap_bayonet__lantern_frame_top.stl",
+   "size_mm": [
+    55.0,
+    55.0,
+    10.0
+   ],
+   "volume_ml": 2.3,
+   "dev_max": 0.00214,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP5_cap_bayonet",
+   "body": "cap_rim",
+   "file": "test-pieces/TP5_cap_bayonet__cap_rim.stl",
+   "size_mm": [
+    71.0,
+    71.0,
+    10.7
+   ],
+   "volume_ml": 14.4,
+   "dev_max": 0.00392,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP6_finial",
+   "body": "cap_top",
+   "file": "test-pieces/TP6_finial__cap_top.stl",
+   "size_mm": [
+    47.8,
+    47.8,
+    13.5
+   ],
+   "volume_ml": 6.0,
+   "dev_max": 0.00352,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP6_finial",
+   "body": "finial",
+   "file": "test-pieces/TP6_finial__finial.stl",
+   "size_mm": [
+    14.0,
+    14.0,
+    19.5
+   ],
+   "volume_ml": 1.6,
+   "dev_max": 0.00286,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP7_knob",
+   "body": "band_red_front",
+   "file": "test-pieces/TP7_knob__band_red_front.stl",
+   "size_mm": [
+    32.0,
+    21.8,
+    32.0
+   ],
+   "volume_ml": 5.2,
+   "dev_max": 0.00485,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP7_knob",
+   "body": "knob",
+   "file": "test-pieces/TP7_knob__knob.stl",
+   "size_mm": [
+    20.0,
+    19.4,
+    20.0
+   ],
+   "volume_ml": 2.5,
+   "dev_max": 0.00031,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP8_nameplate",
+   "body": "base_front",
+   "file": "test-pieces/TP8_nameplate__base_front.stl",
+   "size_mm": [
+    48.0,
+    18.5,
+    27.0
+   ],
+   "volume_ml": 8.5,
+   "dev_max": 0.00395,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP8_nameplate",
+   "body": "nameplate",
+   "file": "test-pieces/TP8_nameplate__nameplate.stl",
+   "size_mm": [
+    36.8,
+    11.1,
+    11.3
+   ],
+   "volume_ml": 0.9,
+   "dev_max": 0.00013,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP9_plate_boss",
+   "body": "base_boss",
+   "file": "test-pieces/TP9_plate_boss__base_boss.stl",
+   "size_mm": [
+    22.0,
+    22.0,
+    24.0
+   ],
+   "volume_ml": 2.5,
+   "dev_max": 0.00086,
+   "open_edges": 0
+  },
+  {
+   "test_piece": "TP9_plate_boss",
+   "body": "base_plate_piece",
+   "file": "test-pieces/TP9_plate_boss__base_plate_piece.stl",
+   "size_mm": [
+    22.0,
+    22.0,
+    2.3
+   ],
+   "volume_ml": 0.8,
+   "dev_max": 0.00085,
+   "open_edges": 0
+  }
+ ],
+ "rod": {
+  "tower_rim_z": 197.8000001,
+  "rod_end_below_rim": 1.7000001000000395,
+  "top_nut_below_rim": 3.3000001000000054,
+  "columns_below_rim": 0.5000000999999941,
+  "highest_thing_in_tower_below_rim": 0.5000000999999941,
+  "rod_end_to_lantern_floor": 8.400000000000034,
+  "rod_end_to_led_puck": 11.450000000000045,
+  "rod_bottom_to_plate": 12.3,
+  "rod_thread_past_nyloc": 2.0,
+  "rod_thread_past_top_nut": 1.599999999999966,
+  "columns_z_max": 197.8000001
+ },
+ "clash": [],
+ "access": [
+  {
+   "step": 2,
+   "fastener": "rod_nut_top",
+   "tool_d": 12.5,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 4,
+   "fastener": "nameplate_screw",
+   "tool_d": 4.0,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 6,
+   "fastener": "knob_screw",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 9,
+   "fastener": "rod_nyloc",
+   "tool_d": 12.5,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 11,
+   "fastener": "gallery_screw_0",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 11,
+   "fastener": "gallery_screw_120",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 11,
+   "fastener": "gallery_screw_240",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 12,
+   "fastener": "floor_screw_60",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 12,
+   "fastener": "floor_screw_180",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 12,
+   "fastener": "floor_screw_300",
+   "tool_d": 4.0,
+   "direction": "from above",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 14,
+   "fastener": "finial_screw",
+   "tool_d": 3.5,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 16,
+   "fastener": "plate_screw_45",
+   "tool_d": 4.0,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 16,
+   "fastener": "plate_screw_135",
+   "tool_d": 4.0,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 16,
+   "fastener": "plate_screw_225",
+   "tool_d": 4.0,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  },
+  {
+   "step": 16,
+   "fastener": "plate_screw_315",
+   "tool_d": 4.0,
+   "direction": "from below",
+   "clear": true,
+   "hits": {}
+  }
+ ],
+ "sweeps": [
+  {
+   "name": "Glass in through the frame's bottom ring",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Lantern floor lugs up the entry slots",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Sleeve in through the tower foot",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Tower down onto the red band (rod through baffle and base)",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Gallery down over the tower columns",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Lantern frame down into the gallery seat",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Cap lugs down through the lip slots",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "LED puck in through the cap opening",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Knob spigot in through the D-hole",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Nameplate tab in through the slot",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  },
+  {
+   "name": "Light former down into its seat",
+   "clear": true,
+   "worst": 0.0,
+   "at": 0.0
+  }
+ ],
+ "light": {
+  "rays": 19500,
+  "escaped": 1334,
+  "window": 519,
+  "lantern": 815,
+  "leaks": [],
+  "leak_count": 0
+ },
+ "stl_settings": {
+  "tolerance_mm": 0.005,
+  "angular_rad": 0.05
+ }
+}
