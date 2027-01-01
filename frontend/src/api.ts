@@ -647,3 +647,31 @@ export interface FactoryPackSummary {
   rfq_markdown: string;
   notes: string[];
 }
+
+/** One printable body of a print set (Print parts tab): the STL that goes to the printer. */
+export interface PrintPart {
+  key: string;
+  name: string;
+  file: string;
+  qty: number;
+  size_mm: [number, number, number];
+  volume_ml: number | null;
+  resin: string | null;
+  paint: string | null;
+  triangles: number | null;
+  dev_max_mm: number | null;
+  colour: string;
+  bytes: number | null;
+  url: string;
+}
+
+export interface PrintSet {
+  key: string;
+  title: string;
+  built: boolean;
+  folder: string;
+  stl_tolerance_mm?: number;
+  stl_angular_rad?: number;
+  parts: PrintPart[];
+  test_pieces: PrintPart[];
+}

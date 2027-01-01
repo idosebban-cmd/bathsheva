@@ -53,6 +53,8 @@ class Product:
     mass_part: str = ""
     # Air volume of the enclosure (litres) from the CAD parameters, for the acoustic model (speakers only)
     box_volume_l: Callable[[dict[str, Any]], float] | None = None
+    # 3D-print sets for the Print parts tab: (key, folder under docs/ holding manifest.json and the STLs)
+    print_sets: tuple[tuple[str, str], ...] = ()
 
 
 def _registry() -> dict[str, Product]:
