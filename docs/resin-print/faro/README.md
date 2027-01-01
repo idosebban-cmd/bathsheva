@@ -116,6 +116,8 @@ Section views of every joint: `sections/` (PNG) and `sections.pdf`.
 
 ## Assembly order
 
+The illustrated build manual (painting, faces to leave unpainted, brass parts, every step pictured) is `manual/Faro_Build_Manual.pdf`, built by `scripts/resin/manual/`.
+
 1. Push the captive nuts into their slots: 4 x M3 in the base bosses, M3 in the nameplate column, M3 in the knob boss, 3 x M3 in the tower columns, 3 x M2.5 in the gallery lugs, M2 in the finial stem. Press one M5 nut into the hex pocket under the tower spider.
 2. Tie rod onto the tower, on the bench, tower lying on its side so both ends are in view: thread the rod down through the spider hub into the pocketed nut until it stands 1.6 mm above the top nut's place; add the large washer and the top nut and tighten with an 8 mm socket from above. The rod is now clamped by a nut each side and can't turn.
 3. Slide the sleeve into the tower from the bottom until it stops under the spider.
