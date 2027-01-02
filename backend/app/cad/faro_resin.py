@@ -160,6 +160,8 @@ PUCK = (22.5, 15.0)  # LED puck envelope: radius, height
 
 ROD_BOTTOM = Z_CAV - M5_WASHER[2] - NYLOC_H - 2.0  # 2 mm of thread past the nyloc
 ROD_TOP = SPIDER_Z[1] + M5_WASHER[2] + M5_NUT_H + 1.6
+ROD_BELOW_FOOT = Z_RED - ROD_BOTTOM   # ruler check after step 2: rod showing below the tower's foot
+ROD_UNDER_RIM = Z_T1 - ROD_TOP        # and its top end below the tower's rim
 ROD_LENGTH = round(ROD_TOP - ROD_BOTTOM)
 
 KEYS = dict(cream_down=90.0, tower_foot=180.0, gallery=90.0)
