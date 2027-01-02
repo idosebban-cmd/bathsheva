@@ -86,3 +86,32 @@ def test_fits_are_found_and_classified():
     assert ("band_red", False) in mates
     spigot = [f for f in pv.fits_a if f.mate == "band_red" and f.kind == "cyl"]
     assert spigot and abs(2 * spigot[0].size - 7.0) < 0.05 and abs(spigot[0].gap - fr.CLEAR) < 0.03
+
+
+def test_email_pack_is_small_and_says_stls_on_request(pack):
+    path = qp.OUT / qp.EMAIL_ZIP_NAME
+    assert path.exists(), "email-sized zip not built"
+    assert path.stat().st_size < qp.EMAIL_ZIP_MAX_MB * 1e6
+    email = zipfile.ZipFile(path)
+    names = email.namelist()
+    assert not any("/stl/" in n or "/test-pieces/" in n for n in names)
+    assert set(names) == {n for n in pack.namelist() if "/stl/" not in n and "/test-pieces/" not in n}
+    rfq = email.read("Faro_prototype_kit/rfq.md").decode()
+    assert "available on request" in rfq and "stl/:" not in rfq and "test-pieces/:" not in rfq
+    assert "stl/:" in pack.read("Faro_prototype_kit/rfq.md").decode()
+
+
+def test_no_personal_details_and_shared_test_fit_advice(pack):
+    rfq = pack.read("Faro_prototype_kit/rfq.md").decode()
+    assert qp.CONTACT_LINE in rfq
+    for placeholder in ("[YOUR NAME]", "[EMAIL]", "[PHONE]", "[DELIVERY ADDRESS]", "@"):
+        assert placeholder not in rfq
+    assert f"{fr.ROD_BELOW_FOOT:.1f} mm of rod" in rfq and f"{fr.ROD_UNDER_RIM:.1f} mm" in rfq   # step 2, as the manual
+    assert "spigot ring" in rfq and "two fingers" in rfq                                        # step 8
+    assert "leave it out until step 8" in rfq                                                   # step 3
+
+
+def test_tower_and_cap_insides_primed_only():
+    for k in ("tower", "cap"):
+        text = qp.unpainted_text(k)
+        assert "black" not in text.lower() and "primed only" in text

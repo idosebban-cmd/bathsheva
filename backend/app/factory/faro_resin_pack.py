@@ -14,6 +14,7 @@ from __future__ import annotations
 import csv
 import io
 import math
+import re
 import zipfile
 from dataclasses import dataclass, field
 from datetime import date
@@ -30,6 +31,9 @@ ROOT = Path(__file__).resolve().parents[3]
 PRINT_SET = ROOT / "docs" / "resin-print" / "faro"
 OUT = PRINT_SET / "quote-pack"
 ZIP_NAME = "Faro_prototype_kit_quote_pack.zip"
+EMAIL_ZIP_NAME = "Faro_prototype_kit_quote_pack_email.zip"   # no stl/ or test-pieces/, to attach to an email
+EMAIL_ZIP_MAX_MB = 15
+CONTACT_LINE = "Contact details are in the covering email. Delivery to London, UK."   # no personal details here
 TITLE = "Faro prototype kit: request for quotation"
 
 FIT_GAP = 0.6  # mm: closer than this to another part or a fastener is a fit or bearing face
@@ -136,6 +140,12 @@ def unpainted_text(key: str) -> str:
         names = [n.strip().lower() for n in head.replace(" and ", ",").split(",")]
         if name.lower() in names or key.replace("_", " ") in names:
             rest = rest.strip()
+            # the resin set says how we paint the insides; the supplier only primes them
+            kept = [x for x in re.split(r"(?<=\.)\s+", rest) if "black" not in x.lower()]
+            if len(kept) < len(re.split(r"(?<=\.)\s+", rest)):
+                kept.append("The rest of the inside: primed only." if "inside" in " ".join(kept) else
+                            "Inside: primed only.")
+            rest = " ".join(kept)
             return rest[:1].upper() + rest[1:]
     return ""
 
@@ -724,7 +734,7 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     c.drawString(lx * mm, (ly - 25) * mm, "Numbered balloons: the fits table on sheet 2.")
     c.setFillColor(colors.HexColor("#8a5a00"))
     _wrapped(c, "UNVERIFIED: clearances are designed for the printed resin, primed, then brush-painted by us; confirm them on the "
-                "joint test pieces (docs/resin-print/faro/test-pieces) or a first part before a full set.",
+                "joint test pieces (STL, in the full pack or on request) or a first part before a full set.",
              lx * mm, (ly - 30) * mm, 140, 3.3)
     c.setFillColor(colors.HexColor("#1a1a1a"))
     c.showPage()
@@ -898,11 +908,25 @@ def parts_csv(rows: list[dict[str, str]]) -> str:
     return buf.getvalue()
 
 
-def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
+def rfq_blocks(rows: list[dict[str, str]], email: bool = False) -> list[Block]:
+    """The RFQ. `email`: for the email-sized zip, which leaves out the STLs and test pieces."""
     B = Block
     brass_names = ", ".join(fr.PART_NAMES[k] for k in BRASS_PARTS)
     resin_painted = ", ".join(fr.PART_NAMES[k] for k in ("base", "band_cream", "band_red", "tower", "cap"))
-    instead = {7: "Light former: stand it in its seat on the red band's baffle (we fit the fairy lights later).",
+    instead = {2: "Rod onto the tower, tower lying on its side so both ends are in view: thread the M5 rod down "
+                  "through the spider into the pocketed nut, add the large washer and the second M5 nut on top and "
+                  f"tighten with an 8 mm socket. Check with a ruler: held against the tower's foot, "
+                  f"{fr.ROD_BELOW_FOOT:.1f} mm of rod ({fr.ROD_BELOW_FOOT - 0.5:.1f} to {fr.ROD_BELOW_FOOT + 0.5:.1f}) "
+                  "sticks out below it; laid across the top rim, the ruler clears the rod end by about "
+                  f"{fr.ROD_UNDER_RIM:.1f} mm. If not, loosen the top nut, turn the rod and tighten again.",
+               3: "Slide the sleeve into the tower from the bottom, over the rod, until it stops under the spider "
+                  "(or leave it out until step 8 and stand it on the red band there).",
+               7: "Light former: stand it in its seat on the red band's baffle (we fit the fairy lights later).",
+               8: "Tower: only the spider above holds the sleeve, so it slides out of the foot once the tower is "
+                  "upright. Easiest: stand the sleeve on the red band's spigot ring first, over the former, then "
+                  "lower the tower straight down over it. Or press the sleeve up with two fingers through the foot "
+                  "and let go only as the foot meets the spigot. The rod goes down through the former, the baffle "
+                  "and the base; the red band's key tab finds the notch in the tower's foot.",
                10: "Glow test: skip (it needs the lights).",
                13: "LED puck: skip.",
                16: "Bottom plate: lamp upside down on a soft cloth; set the plate in the base rebate and drive the 4 x "
@@ -917,8 +941,7 @@ def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
 
     return [
         B("h1", TITLE),
-        B("p", f"Bathsheva London, {date.today():%d %B %Y}. Contact: [YOUR NAME], [EMAIL], [PHONE]. "
-               "Delivery to: [DELIVERY ADDRESS]."),
+        B("p", f"Bathsheva London, {date.today():%d %B %Y}. {CONTACT_LINE}"),
         B("p", "We are making one prototype kit of Faro, a lighthouse table lamp about 300 mm tall. Please quote for "
                "ONE kit: the 15 parts below, made to the STEP files and drawings in this pack and finished as stated, "
                "with the screws, nuts, washers and the cut rod, test-fitted by you and delivered in parts. We paint "
@@ -988,7 +1011,7 @@ def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
         B("table", header=["Fit", "Clearance (mm)"], rows=fits, widths=[60, 40]),
         B("warn", "UNVERIFIED: the clearances are designed for printed resin, primed and then brush-painted by us. "
                   "In brass, please hold the fits as drawn (the brass faces are lacquered only). A set of joint test "
-                  "pieces (STL) is included if you want to check the fits first."),
+                  "pieces (STL) is " + ("available on request" if email else "included") + " if you want to check the fits first."),
         B("h2", "Tolerances"),
         B("bullets", items=[
             "ISO 2768-m unless a drawing states otherwise. The STEP files are the master geometry.",
@@ -1009,14 +1032,17 @@ def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
             "and Faro_prototype_kit_assembled.step with all parts and hardware in place.",
             "drawings/: one PDF per part (sheet 1 views, fits and overall sizes; sheet 2 fits, fasteners, "
             "faces to leave bare, material options).",
+        ] + ([] if email else [
             "stl/: the print-ready STL of each part (within 0.005 mm of the model), for the resin options.",
             "test-pieces/: small STL prints of each joint, to check the fits.",
-        ]),
+        ])),
+        *([B("p", "STL files of every part and a set of joint test pieces (STL) are available on request.")]
+          if email else []),
     ]
 
 
 def build(out: Path = OUT, m: fr.ResinModel | None = None, log=print) -> Path:
-    """Write the quote pack's zip (and nothing else) to `out`; returns the zip path."""
+    """Write the quote pack's two zips (full, and email-sized without the STLs) to `out`; returns the full one."""
     m = m or fr.build()
     pn = part_numbers()
     views = {}
@@ -1030,19 +1056,27 @@ def build(out: Path = OUT, m: fr.ResinModel | None = None, log=print) -> Path:
     files["step/Faro_prototype_kit_assembled.step"] = assembly_step(m)
     rows = parts_rows(views)
     files["parts-list.csv"] = parts_csv(rows).encode()
-    blocks = rfq_blocks(rows)
-    files["rfq.md"] = rfq_markdown(blocks).encode()
-    files["rfq.pdf"] = rfq_pdf(blocks, TITLE)
+    prints: dict[str, bytes] = {}
     for f in sorted((PRINT_SET / "stl").glob("*.stl")):
-        files[f"stl/{f.name}"] = f.read_bytes()
+        prints[f"stl/{f.name}"] = f.read_bytes()
     for f in sorted((PRINT_SET / "test-pieces").glob("*.stl")):
-        files[f"test-pieces/{f.name}"] = f.read_bytes()
-    for name, data in files.items():
-        if name.endswith((".md", ".csv")) and "£" in data.decode():
-            raise ValueError(f"{name} contains a £ amount: nothing sent to suppliers may carry our costs")
+        prints[f"test-pieces/{f.name}"] = f.read_bytes()
     out.mkdir(parents=True, exist_ok=True)
-    path = out / ZIP_NAME
-    with zipfile.ZipFile(path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
-        for name, data in sorted(files.items()):
-            z.writestr(f"Faro_prototype_kit/{name}", data)
+    path = None
+    for name, email in ((ZIP_NAME, False), (EMAIL_ZIP_NAME, True)):
+        blocks = rfq_blocks(rows, email=email)
+        docs = dict(files, **{"rfq.md": rfq_markdown(blocks).encode(), "rfq.pdf": rfq_pdf(blocks, TITLE)})
+        if not email:
+            docs.update(prints)
+        for n, data in docs.items():
+            if n.endswith((".md", ".csv")) and "£" in data.decode():
+                raise ValueError(f"{n} contains a £ amount: nothing sent to suppliers may carry our costs")
+        zp = out / name
+        with zipfile.ZipFile(zp, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+            for n, data in sorted(docs.items()):
+                z.writestr(f"Faro_prototype_kit/{n}", data)
+        if email and zp.stat().st_size > EMAIL_ZIP_MAX_MB * 1e6:
+            raise ValueError(f"{name} is {zp.stat().st_size / 1e6:.1f} MB, over the {EMAIL_ZIP_MAX_MB} MB email limit")
+        log(f"wrote {zp.name} ({zp.stat().st_size / 1e6:.1f} MB)")
+        path = path or zp
     return path

@@ -630,8 +630,7 @@ def step3(c, number):
                   "every fit face is bare.")
 
 
-ROD_BELOW_FOOT = fr.Z_RED - fr.ROD_BOTTOM      # rod sticking out below the tower's foot (at Z_RED) after step 2
-ROD_UNDER_RIM = fr.Z_T1 - fr.ROD_TOP           # its top end below the tower's rim
+ROD_BELOW_FOOT, ROD_UNDER_RIM = fr.ROD_BELOW_FOOT, fr.ROD_UNDER_RIM   # step 2's ruler check
 ASSEMBLY = [  # (title, text, image); the order and the fasteners are faro_resin.STEPS
     ("Captive nuts", "Push every nut into its slot, flats first, with a fingertip or a small screwdriver until its "
      "hole lines up: 4 x M3 in the base bosses and 1 x M3 in the nameplate column; 1 x M3 in the red band (knob); "
