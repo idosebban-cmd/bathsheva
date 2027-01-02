@@ -160,6 +160,11 @@ def write_readme(r: dict) -> None:
     w("")
     w("Brushed or rolled paint is allowed for at about 0.15 mm per face.")
     w("")
+    w("Finishes: water-based satin enamel, brushed or rolled in thin coats, no spraying and no clear coat: satin "
+      "black base, cream and oxblood red satin, matte black inside the tower and the cap. The kit arrives sanded and "
+      "primed (the insides primed only). Brass parts: real brass, brushed and clear-lacquered, with the FARO letters "
+      "filled black; or primed resin, painted gloss black and then a brush-on metallic brass.")
+    w("")
     w("| Fit | | Clearance (mm) |")
     w("|---|---|---|")
     for a, b, c in fr.FITS:
@@ -280,6 +285,10 @@ def main() -> None:
     if "--only-stl" in sys.argv:
         return
     if "--docs" in sys.argv:  # re-render the images and README from the saved checks
+        live = {row["key"]: row for row in fr.PARTS}    # the resin and paint text can change without a re-export
+        for p in results.get("parts", []):
+            p.update(resin=live[p["key"]]["resin"], paint=live[p["key"]]["paint"])
+        results_file.write_text(json.dumps(results, indent=1, default=str))
         write_manifest(results)
         render_images(m)
         write_readme(results)

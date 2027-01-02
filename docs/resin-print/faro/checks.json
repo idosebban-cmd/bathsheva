@@ -12,7 +12,7 @@
    ],
    "volume_ml": 68.1,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "gloss black, clear coat",
+   "paint": "satin black, no clear coat",
    "mesh": {
     "triangles": 171906,
     "turn_max": 2.91967,
@@ -66,7 +66,7 @@
    ],
    "volume_ml": 0.9,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "brass; lettering filled black",
+   "paint": "brass; FARO letters filled black",
    "mesh": {
     "triangles": 8670,
     "turn_max": 1.42857,
@@ -93,7 +93,7 @@
    ],
    "volume_ml": 13.5,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "cream gloss",
+   "paint": "cream satin",
    "mesh": {
     "triangles": 87756,
     "turn_max": 2.92145,
@@ -120,7 +120,7 @@
    ],
    "volume_ml": 46.2,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "oxblood red gloss",
+   "paint": "oxblood red satin",
    "mesh": {
     "triangles": 35526,
     "turn_max": 2.91051,
@@ -174,7 +174,7 @@
    ],
    "volume_ml": 77.2,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "cream gloss outside; matte black inside",
+   "paint": "cream satin outside; matte black inside",
    "mesh": {
     "triangles": 47192,
     "turn_max": 2.91619,
@@ -363,7 +363,7 @@
    ],
    "volume_ml": 29.0,
    "resin": "tough resin, opaque (grey or black)",
-   "paint": "oxblood red gloss outside; matte black inside",
+   "paint": "oxblood red satin outside; matte black inside",
    "mesh": {
     "triangles": 254248,
     "turn_max": 5.97935,

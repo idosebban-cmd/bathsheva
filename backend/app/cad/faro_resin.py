@@ -707,21 +707,23 @@ def build() -> ResinModel:
 
 RESIN_TOUGH = "tough resin, opaque (grey or black)"
 RESIN_CLEAR = "clear resin, sanded (frosted)"
+# paint: the kit owner's finish, water-based satin enamel brushed or rolled, no clear coat. The brass parts are real
+# brass (brushed, clear-lacquered) or primed resin painted gloss black then brush-on metallic brass.
 PARTS: list[dict[str, Any]] = [
-    dict(key="base", qty=1, resin=RESIN_TOUGH, paint="gloss black, clear coat"),
+    dict(key="base", qty=1, resin=RESIN_TOUGH, paint="satin black, no clear coat"),
     dict(key="base_plate", qty=1, resin=RESIN_TOUGH, paint="none (under the felt)"),
-    dict(key="nameplate", qty=1, resin=RESIN_TOUGH, paint="brass; lettering filled black"),
-    dict(key="band_cream", qty=1, resin=RESIN_TOUGH, paint="cream gloss"),
-    dict(key="band_red", qty=1, resin=RESIN_TOUGH, paint="oxblood red gloss"),
+    dict(key="nameplate", qty=1, resin=RESIN_TOUGH, paint="brass; FARO letters filled black"),
+    dict(key="band_cream", qty=1, resin=RESIN_TOUGH, paint="cream satin"),
+    dict(key="band_red", qty=1, resin=RESIN_TOUGH, paint="oxblood red satin"),
     dict(key="knob", qty=1, resin=RESIN_TOUGH, paint="brass (emblem groove left matte)"),
-    dict(key="tower", qty=1, resin=RESIN_TOUGH, paint="cream gloss outside; matte black inside"),
+    dict(key="tower", qty=1, resin=RESIN_TOUGH, paint="cream satin outside; matte black inside"),
     dict(key="sleeve", qty=1, resin=RESIN_CLEAR, paint="none"),
     dict(key="light_former", qty=1, resin="clear resin", paint="none"),
     dict(key="gallery", qty=1, resin=RESIN_TOUGH, paint="brass"),
     dict(key="lantern_floor", qty=1, resin=RESIN_TOUGH, paint="brass (top face only)"),
     dict(key="lantern_frame", qty=1, resin=RESIN_TOUGH, paint="brass"),
     dict(key="lantern_glass", qty=1, resin=RESIN_CLEAR, paint="none"),
-    dict(key="cap", qty=1, resin=RESIN_TOUGH, paint="oxblood red gloss outside; matte black inside"),
+    dict(key="cap", qty=1, resin=RESIN_TOUGH, paint="oxblood red satin outside; matte black inside"),
     dict(key="finial", qty=1, resin=RESIN_TOUGH, paint="brass"),
 ]
 PART_NAMES = {

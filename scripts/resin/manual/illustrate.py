@@ -713,7 +713,7 @@ def img_step12_lantern():
     a.sc.fit((0.5, -1.0, 0.55), margin=1.15)
     pa = a.render("06_12a_lantern", view=(0.5, -1.0, 0.55), margin=1.2, shadow=False, label_size=56)
     # (b) frame into the gallery seat, three screws down through the floor
-    b = Step((640, 760))
+    b = Step((1000, 760))
     for k in ("tower", "gallery"):
         b.part(k, soft=True)
     b.part("lantern_frame", highlight=True, opacity=0.45)
@@ -721,14 +721,16 @@ def img_step12_lantern():
     b.part("lantern_floor", soft=True)
     for ang in fr.FLOOR_SCREW_ANGLES:
         b.hw(f"floor_screw_{int(ang)}", offset=(0, 0, 44),
-             label="M2.5 x 10, x 3" if ang == 60 else None, side=0)
+             label="M2.5 x 10, x 3" if ang == 60 else None, side=1)
     kd = fr._dir(fr.FRAME_KEY_ANGLE)
-    pb = b.render("06_12b_lantern", view=(0.55, -1.0, 0.8), margin=1.05, bounds=[(-46, 46, -46, 46, 170, 260)],
-                  label_size=56)
+    pb = b.render("06_12b_lantern", view=(0.55, -1.0, 0.8), margin=1.05, bounds=[(-46, 125, -46, 46, 170, 260)],
+                  label_size=56)   # room on the right for the label
     from PIL import Image
     ia, ib = Image.open(pa), Image.open(pb)
-    sh = studio.sheet([ia.resize((ia.size[0] * S, ia.size[1] * S)), ib.resize((ib.size[0] * S, ib.size[1] * S))],
-                      gap=10)
+    ia, ib = ia.resize((ia.size[0] * S, ia.size[1] * S)), ib.resize((ib.size[0] * S, ib.size[1] * S))
+    sh = Image.new("RGB", (ia.size[0] + ib.size[0] + 10 * S, max(ia.size[1], ib.size[1])), studio.rgb255(studio.PAPER))
+    sh.paste(ia, (0, 0))
+    sh.paste(ib, (ia.size[0] + 10 * S, 0))
     pa.unlink()
     pb.unlink()
     return studio.finish(sh, out("06_12_lantern"))

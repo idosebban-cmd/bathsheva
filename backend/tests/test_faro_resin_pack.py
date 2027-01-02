@@ -46,8 +46,30 @@ def test_parts_list_marks_the_material_options(pack):
     assert qp.GLASS_MARK in parts["Lantern glass"][3]
     others = set(fr.PART_NAMES) - set(qp.BRASS_PARTS) - set(qp.GLASS_PARTS)
     assert all("preferred" not in parts[fr.PART_NAMES[k]][3] for k in others)
-    hw = rows[rows.index(["Hardware (bought in)", "Size", "Qty per kit", "Where"]) + 1:]
-    assert len(hw) == len(fr.HARDWARE)
+    i = rows.index(["Hardware (please quote and supply with the kit)", "Size", "Qty per kit", "Where"])
+    j = rows.index(["Supplied by us (not in your quote)", "Size", "Qty per kit", "Where"])
+    quoted, ours = [r for r in rows[i + 1:j] if r], rows[j + 1:]
+    assert len(quoted) + len(ours) == len(fr.HARDWARE)
+    assert {r[0].split(",")[0] for r in ours} == {"USB copper-wire fairy lights", "Battery LED puck light",
+                                                  "Self-adhesive felt"}
+    rod = next(r for r in quoted if r[0].startswith("Threaded rod"))
+    assert f"cut to {fr.ROD_LENGTH} mm" in rod[1]
+
+
+def test_resin_parts_go_out_primed_not_painted(pack):
+    """We paint the kit ourselves: no colours, gloss levels or clear coats go to the supplier."""
+    rfq = pack.read("Faro_prototype_kit/rfq.md").decode()
+    csv_ = pack.read("Faro_prototype_kit/parts-list.csv").decode()
+    for text in (rfq, csv_):
+        low = re.sub(r"no (paint (or|and) )?(no )?clear coat", "", text.lower())   # saying there is none is fine
+        for word in ("gloss", "clear coat", "ral ", "#f9f2e1", "#8a1c15", "#121212", "oxblood", "cream #", "satin black",
+                     "matte black"):
+            assert word not in low, word
+    assert "primed only" in rfq and "test fit" in rfq.lower() and "disassembled" in rfq
+    assert "1.6 mm" in rfq                                                   # the railing flagged as fragile
+    assert "FARO letters black" in rfq                                       # real brass nameplate filled by them
+    for k in ("base", "band_cream", "band_red", "tower", "cap"):
+        assert qp.MATERIALS[k][1].startswith("Sanded smooth and primed")
 
 
 def test_no_costs_go_to_suppliers(pack):

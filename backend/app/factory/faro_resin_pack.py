@@ -3,8 +3,9 @@
 The geometry is the resin set's, unchanged: one STEP per part (placed as its STL in docs/resin-print/faro), an
 assembled STEP with the hardware, and a two-sheet PDF drawing per part. The drawings are sectioned from the
 assembled lamp, so every fit is found and measured rather than typed in: a face of the part that another part or
-fastener comes within FIT_GAP of is a fit or bearing face. Under PAINT_GAP it is left unpainted; at or above it the
-clearance already allows for the paint. Nothing here contains cost estimates or targets.
+fastener comes within FIT_GAP of is a fit or bearing face. Under PAINT_GAP it is left bare (masked before priming);
+at or above it the clearance already allows for primer and paint. The resin parts are delivered primed, not painted:
+we paint them ourselves. Nothing here contains cost estimates or targets.
 
     backend/.venv/bin/python scripts/build_resin_quote_pack.py
 """
@@ -36,41 +37,69 @@ PAINT_GAP = fr.CLEAR_PAINTED - 0.01  # clearances from here up already allow for
 
 BRASS_PARTS = ["gallery", "lantern_frame", "lantern_floor", "knob", "finial", "nameplate"]
 GLASS_PARTS = ["lantern_glass"]
-BRASS_MARK = "Real brass preferred, painted resin as the cheaper option"
+BRASS_MARK = "Real brass preferred, primed resin (unpainted) as the cheaper option"
 GLASS_MARK = "Frosted glass preferred, frosted clear resin as the cheaper option"
 NO_PAINT = {"base_plate", "sleeve", "light_former", "lantern_glass"}
-BRASS_PREFERRED = "Real brass preferred: CW614N (CZ121) or similar free-machining brass, brushed satin grain, clear lacquer"
-BRASS_CHEAPER = "Cheaper option: painted resin (tough resin, painted brass #C4A15A, brushed effect, clear coat)"
+PRIMED = ("Sanded smooth and primed, ready for brush or roller painting; fit faces masked and left bare. "
+          "We paint it ourselves: no paint or clear coat from you")
+BRASS_PREFERRED = ("Real brass preferred: CW614N (CZ121) or similar free-machining brass, brushed satin grain, "
+                   "clear lacquer")
+BRASS_CHEAPER = "Cheaper option: tough resin, primed and unpainted (as the other resin parts)"
 GLASS_PREFERRED = "Frosted glass preferred: borosilicate tube, frosted (acid-etched or sandblasted) inside or out"
 GLASS_CHEAPER = "Cheaper option: frosted clear resin (clear resin, sanded or bead-blasted to an even frost)"
+BRASS_FINISH = "Real brass: brushed satin grain, clear lacquer. Primed resin: " + PRIMED[0].lower() + PRIMED[1:]
 
-# Colours: the approved Faro finishes (seed/products/faro.yaml rfq.colours)
-COLOURS = {
-    "black": ("Satin black", "#121212", "RAL 9005 Jet black (approx.)", "satin, 30-50 GU (60°), clear-coated"),
-    "cream": ("Cream", "#F9F2E1", "RAL 9001 Cream (approx.)", "gloss, 80+ GU (60°), clear-coated"),
-    "red": ("Oxblood red", "#8A1C15", "RAL 3011 Brown red / RAL 3002 Carmine red (approx.)", "gloss, 80+ GU (60°), clear-coated"),
-    "brass": ("Brushed brass", "#C4A15A", "", "brushed satin grain, clear lacquer"),
-    "matte_black": ("Matte black (inside, light block)", "#111111", "RAL 9005 (approx.)", "matte, opaque (2 coats)"),
-}
-
-# Per part: (material, finish). Brass and glass parts carry both options.
+# Per part: (material, finish). Brass and glass parts carry both options. The resin parts go out primed only.
 MATERIALS: dict[str, tuple[str, str]] = {
-    "base": ("Tough resin, opaque", "Satin black #121212 outside, clear coat"),
-    "base_plate": ("Tough resin, opaque", "None (hidden under the felt)"),
-    "nameplate": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer; FARO lettering filled black"),
-    "band_cream": ("Tough resin, opaque", "Cream #F9F2E1 gloss, clear coat"),
-    "band_red": ("Tough resin, opaque", "Oxblood red #8A1C15 gloss, clear coat"),
-    "knob": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer; emblem groove floor left matte"),
-    "tower": ("Tough resin, opaque", "Cream #F9F2E1 gloss outside, clear coat; inside matte black (light block)"),
+    "base": ("Tough resin, opaque", PRIMED),
+    "base_plate": ("Tough resin, opaque", "Sanded smooth; no primer or paint (hidden under the felt)"),
+    "nameplate": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}",
+                  "Real brass: brushed satin grain, clear lacquer, the etched FARO letters filled black by you. "
+                  "Primed resin: " + PRIMED[0].lower() + PRIMED[1:]),
+    "band_cream": ("Tough resin, opaque", PRIMED),
+    "band_red": ("Tough resin, opaque", PRIMED),
+    "knob": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}",
+             "Real brass: brushed satin grain, clear lacquer, emblem groove floors left matte. "
+             "Primed resin: " + PRIMED[0].lower() + PRIMED[1:]),
+    "tower": ("Tough resin, opaque", PRIMED + ". Inside: primed only"),
     "sleeve": ("Clear resin, sanded (frosted)", "None"),
     "light_former": ("Clear resin", "None"),
-    "gallery": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer (gallery and railing one part)"),
-    "lantern_floor": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer, top face only"),
-    "lantern_frame": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer"),
+    "gallery": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", BRASS_FINISH + " (gallery and railing one part)"),
+    "lantern_floor": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", BRASS_FINISH),
+    "lantern_frame": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", BRASS_FINISH),
     "lantern_glass": (f"{GLASS_MARK}. {GLASS_PREFERRED}. {GLASS_CHEAPER}", "Frosted, even; no paint"),
-    "cap": ("Tough resin, opaque", "Oxblood red #8A1C15 gloss outside, clear coat; inside matte black"),
-    "finial": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", "Brushed brass, clear lacquer"),
+    "cap": ("Tough resin, opaque", PRIMED + ". Inside: primed only"),
+    "finial": (f"{BRASS_MARK}. {BRASS_PREFERRED}. {BRASS_CHEAPER}", BRASS_FINISH),
 }
+
+# Hardware: what the supplier quotes and supplies with the kit, and what we supply ourselves
+SUPPLIED_BY_US = ("USB copper-wire fairy lights", "Battery LED puck light", "Self-adhesive felt")
+OPTIONAL_HARDWARE = ("Washer, form A, steel (optional ballast)",)
+FRAGILE = [
+    f"Gallery railing: {fr.RAIL_POSTS} posts and two rings, all Ø{fr.RAIL_POST_D:g} mm, {fr.RAIL_H:g} mm tall, "
+    "printed as one with the gallery (or, in brass, soldered or brazed to it).",
+    "Lantern frame: the thin mullions between its two rings, and the lip the cap's bayonet lugs turn under.",
+    "Lugs and keys: the cap's bayonet lugs, the lantern floor's twist lugs, the key tabs and the pegs.",
+    "Finial stem and its M2 nut pocket; the nameplate tab and its M3 nut pocket.",
+    "The light former's clip slots (a helix of small slots round a Ø20 mm clear tube).",
+]
+
+
+def hardware_quoted() -> list[tuple[str, str, int, str]]:
+    """The hardware lines the supplier quotes and supplies (the rod cut to length), optional ballast included."""
+    rows = []
+    for item, size, qty, where in fr.HARDWARE:
+        if item.startswith(SUPPLIED_BY_US):
+            continue
+        if item.startswith("Threaded rod"):
+            size = f"M5, cut to {fr.ROD_LENGTH} mm, ends deburred (nut runs on by hand at both ends)"
+        rows.append((item, size, qty, where))
+    return rows
+
+
+def hardware_ours() -> list[tuple[str, str, int, str]]:
+    return [h for h in fr.HARDWARE if h[0].startswith(SUPPLIED_BY_US)]
+
 
 # Fastener at each hardware body (key prefix -> what it is)
 FASTENERS = [
@@ -100,7 +129,7 @@ def part_numbers() -> dict[str, str]:
 def unpainted_text(key: str) -> str:
     """The resin set's list of faces to leave unpainted, for this part."""
     if key in NO_PAINT:
-        return "No paint on this part."
+        return "No primer or paint on this part."
     name = fr.PART_NAMES[key]
     for line in fr.UNPAINTED:
         head, _, rest = line.partition(":")
@@ -672,8 +701,8 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     lx, ly = 262, 118
     c.setFont("Helvetica-Bold", 7.5)
     c.drawString(lx * mm, ly * mm, "Key")
-    items = [("#0a8a3a", False, "Fit or bearing face: leave unpainted (mask before painting)"),
-             ("#1f4e9c", True, "Fit face that may be painted: the clearance allows for paint"),
+    items = [("#0a8a3a", False, "Fit or bearing face: leave bare (mask before priming)"),
+             ("#1f4e9c", True, "Fit face that may be primed: the clearance allows for primer and paint"),
              ("#c9d6ea", None, "Neighbouring parts (for reference)"),
              ("#f1d8b0", None, "Screws, nuts and rod (bought in)")]
     for i, (col, dashed, txt) in enumerate(items):
@@ -694,7 +723,7 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     c.setFont("Helvetica", 7)
     c.drawString(lx * mm, (ly - 25) * mm, "Numbered balloons: the fits table on sheet 2.")
     c.setFillColor(colors.HexColor("#8a5a00"))
-    _wrapped(c, "UNVERIFIED: clearances are designed for the printed resin with brushed paint; confirm them on the "
+    _wrapped(c, "UNVERIFIED: clearances are designed for the printed resin, primed, then brush-painted by us; confirm them on the "
                 "joint test pieces (docs/resin-print/faro/test-pieces) or a first part before a full set.",
              lx * mm, (ly - 30) * mm, 140, 3.3)
     c.setFillColor(colors.HexColor("#1a1a1a"))
@@ -703,13 +732,13 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     _frame(c, pv, pno, 2, scale)
     y = PAGE_H - 20
     c.setFont("Helvetica-Bold", 11)
-    c.drawString(20 * mm, y * mm, f"{pno} {fr.PART_NAMES[pv.key]}: fits, fasteners, faces to leave unpainted")
+    c.drawString(20 * mm, y * mm, f"{pno} {fr.PART_NAMES[pv.key]}: fits, fasteners, faces to leave bare")
     y -= 9
-    y = _table(c, 20, y, ["No.", "Feature (section A-A)", "Mates with", "Clearance (mm)", "Paint"],
+    y = _table(c, 20, y, ["No.", "Feature (section A-A)", "Mates with", "Clearance (mm)", "Primer"],
                [[str(f.no), fit_feature(f, pv.axisymmetric), mate_name(f.mate),
                  "contact" if f.gap < 0.02 else f"{f.gap:.2f}",
-                 "no paint (part unpainted)" if pv.key in NO_PAINT else
-                 "may be painted" if f.painted else "leave unpainted"] for f in pv.fits_a] or
+                 "none (part not primed)" if pv.key in NO_PAINT else
+                 "may be primed" if f.painted else "leave bare"] for f in pv.fits_a] or
                [["-", "no fits in this section", "", "", ""]], [12, 70, 70, 30, 35])
     y -= 5
     c.setFont("Helvetica-Bold", 9)
@@ -730,12 +759,13 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     y = _table(c, 20, y, ["Fastener", "Qty", "Feature in this part"], rows, [60, 12, 145])
     y -= 5
     c.setFont("Helvetica-Bold", 9)
-    c.drawString(20 * mm, y * mm, "Faces to leave unpainted")
+    c.drawString(20 * mm, y * mm, "Faces to leave bare (mask before priming)")
     y -= 5
     c.setFont("Helvetica", 8)
     y -= _wrapped(c, unpainted_text(pv.key) or "All faces as the finish says.", 20 * mm, y * mm, 380, 4.2, size=8) + 2
-    y -= _wrapped(c, "Mask these before painting; paint runs into a fit would stop the parts going together. The green "
-                     "faces on sheet 1 are the fit faces in that section.", 20 * mm, y * mm, 380, 4.2, size=8) + 4
+    y -= _wrapped(c, "Mask these before priming and leave them bare: primer on a fit, and our paint over it, would stop "
+                     "the parts going together. The green faces on sheet 1 are the fit faces in that section.",
+                  20 * mm, y * mm, 380, 4.2, size=8) + 4
     c.setFont("Helvetica-Bold", 9)
     c.drawString(20 * mm, y * mm, "Material and finish options")
     y -= 5
@@ -746,8 +776,8 @@ def drawing_pdf(pv: PartViews, pno: str) -> bytes:
     c.drawString(20 * mm, y * mm, "Notes")
     y -= 5
     notes = ["The STEP file is the master geometry; this drawing gives the fits and finishes. Quote to the STEP.",
-             "Break sharp edges 0.2 max except on the fit faces. No visible layer lines or support marks on painted outside faces.",
-             "Colours: physical samples are the master; the hex values are the design reference, RALs approximate."]
+             "Break sharp edges 0.2 max except on the fit faces. No visible layer lines or support marks on the outside faces: "
+             "sanded smooth and primed, ready for brush or roller painting."]
     if pv.key == "lantern_glass":
         notes.insert(1, "The outside diameter is the critical fit (it slides past the frame's mullions and the ring bore). "
                         "Tell us the nearest standard tube if Ø50 x 1.2 wall is not stocked; a thicker wall inward is acceptable "
@@ -836,7 +866,7 @@ def parts_rows(views: dict[str, PartViews]) -> list[dict[str, str]]:
         pv = views[k]
         mat, fin = MATERIALS[k]
         if k in BRASS_PARTS:
-            pref, cheap = f"{BRASS_MARK}: real brass (CW614N or similar)", "Painted resin (tough resin, painted brass)"
+            pref, cheap = f"{BRASS_MARK}: real brass (CW614N or similar)", "Tough resin, primed, unpainted"
         elif k in GLASS_PARTS:
             pref, cheap = f"{GLASS_MARK}: frosted borosilicate glass tube", "Frosted clear resin"
         else:
@@ -858,8 +888,12 @@ def parts_csv(rows: list[dict[str, str]]) -> str:
         w.writerow([r["item"], r["part"], r["qty"], r["material_preferred"], r["cheaper_option"], r["finish"], r["size_mm"],
                     r["step"], r["drawing"], r["fasteners"]])
     w.writerow([])
-    w.writerow(["Hardware (bought in)", "Size", "Qty per kit", "Where"])
-    for item, size, qty, where in fr.HARDWARE:
+    w.writerow(["Hardware (please quote and supply with the kit)", "Size", "Qty per kit", "Where"])
+    for item, size, qty, where in hardware_quoted():
+        w.writerow([item, size, qty, where + (" (optional: quote as a separate line)" if item in OPTIONAL_HARDWARE else "")])
+    w.writerow([])
+    w.writerow(["Supplied by us (not in your quote)", "Size", "Qty per kit", "Where"])
+    for item, size, qty, where in hardware_ours():
         w.writerow([item, size, qty, where])
     return buf.getvalue()
 
@@ -867,56 +901,99 @@ def parts_csv(rows: list[dict[str, str]]) -> str:
 def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
     B = Block
     brass_names = ", ".join(fr.PART_NAMES[k] for k in BRASS_PARTS)
+    resin_painted = ", ".join(fr.PART_NAMES[k] for k in ("base", "band_cream", "band_red", "tower", "cap"))
+    instead = {7: "Light former: stand it in its seat on the red band's baffle (we fit the fairy lights later).",
+               10: "Glow test: skip (it needs the lights).",
+               13: "LED puck: skip.",
+               16: "Bottom plate: lamp upside down on a soft cloth; set the plate in the base rebate and drive the 4 x "
+                   "M3 x 8 countersunk screws until flush. Skip the optional ballast and the felt."}
+    steps = [f"{st['n']}. " + instead.get(st["n"], st["text"]) for st in fr.STEPS]
+    fits = [[a.replace("(tower inside painted black)", "(inside painted later by us)"), f"{c_:g} ({b})"]
+            for a, b, c_ in fr.FITS]
+
+    def short(fin: str) -> str:   # the parts table: the Finish section below has the full wording
+        s_ = "sanded smooth and primed, fit faces bare (we paint it)"
+        return fin.replace(PRIMED, s_[0].upper() + s_[1:]).replace(PRIMED[0].lower() + PRIMED[1:], s_)
+
     return [
         B("h1", TITLE),
         B("p", f"Bathsheva London, {date.today():%d %B %Y}. Contact: [YOUR NAME], [EMAIL], [PHONE]. "
                "Delivery to: [DELIVERY ADDRESS]."),
         B("p", "We are making one prototype kit of Faro, a lighthouse table lamp about 300 mm tall. Please quote for "
-               "ONE kit: the 15 parts below, made to the STEP files and drawings in this pack and finished as stated. "
-               "We assemble it ourselves with the listed hardware."),
+               "ONE kit: the 15 parts below, made to the STEP files and drawings in this pack and finished as stated, "
+               "with the screws, nuts, washers and the cut rod, test-fitted by you and delivered in parts. We paint "
+               "the resin parts ourselves, so they come primed, not painted."),
         B("h2", "What to quote"),
         B("bullets", items=[
-            "A price per part for one kit, and the total, in GBP (or USD), with the lead time and delivery cost.",
-            f"For the {brass_names}: two prices each. Real brass is preferred; painted resin is the cheaper option.",
+            "A price per part for one kit, the hardware, the test fit, and the total, in GBP (or USD), with the lead "
+            "time and delivery cost.",
+            f"For the {brass_names}: two prices each. Real brass is preferred; primed resin, unpainted, is the cheaper "
+            "option.",
             "For the lantern cylinder: two prices. Frosted glass is preferred; frosted clear resin is the cheaper option.",
-            "The other parts are printed resin, painted as stated (or unpainted where stated).",
-            "Optional: the hardware below, as a separate line. We can supply it ourselves.",
+            f"The other resin parts ({resin_painted}): printed, sanded smooth and primed, ready for brush or roller "
+            "painting. No paint and no clear coat. The bottom plate, window sleeve and light former are not primed.",
+            "The hardware below, cut and ready: the M5 rod cut to 180 mm with deburred ends, and every screw, nut and "
+            "washer. The ballast washers are optional: a separate line, please.",
             "Tell us which process you would use for each part (for example SLA or MJF resin, CNC brass, glass tube "
             "cut and frosted), and anything in the design that would be cheaper or more reliable to make another way. "
-            "Please don't change the design without asking: the outside shape, the fits and the finishes are fixed.",
+            "Please don't change the design without asking: the outside shape and the fits are fixed.",
         ]),
         B("h2", "Parts (one kit)"),
         B("table", header=["Item", "Part", "Qty", "Material (preferred)", "Cheaper option", "Finish", "Size (mm)"],
-          rows=[[r["item"], r["part"], r["qty"], r["material_preferred"], r["cheaper_option"] or "-", r["finish"],
+          rows=[[r["item"], r["part"], r["qty"], r["material_preferred"], r["cheaper_option"] or "-", short(r["finish"]),
                  r["size_mm"]] for r in rows], widths=[8, 13, 6, 24, 14, 24, 14]),
-        B("h2", "Hardware (bought in)"),
+        B("h2", "Finish"),
+        B("bullets", items=[
+            "Resin parts to be painted (" + resin_painted + ", and any brass part quoted in resin): sanded smooth, "
+            "with no layer lines, support marks or pits on the outside, then primed with an even, thin coat of a "
+            "primer suited to brush-on water-based enamel. Fit faces masked and left bare. We paint them.",
+            "Inside the tower and the cap: primed only. We paint it.",
+            "Real brass parts: an even brushed satin grain running round the part, then clear lacquer against tarnish. "
+            "Fit faces hold the drawn size under the lacquer. On the real-brass nameplate, please fill the etched FARO "
+            "letters black (a black enamel or lacquer fill, wiped back flush) before lacquering.",
+            "Frosted glass or clear resin: an even frost, no paint.",
+        ]),
+        B("h2", "Hardware (please quote and supply with the kit)"),
         B("table", header=["Item", "Size", "Qty", "Where"],
-          rows=[[i, s, str(q), w] for i, s, q, w in fr.HARDWARE], widths=[28, 30, 6, 36]),
-        B("h2", "Finishes and colours"),
-        B("table", header=["Colour", "Hex (design reference)", "RAL (approx.)", "Gloss / texture", "Parts"],
-          rows=[
-              [*COLOURS["black"][:3], COLOURS["black"][3], "Base (outside)"],
-              [*COLOURS["cream"][:3], COLOURS["cream"][3], "Cream band; tower (outside)"],
-              [*COLOURS["red"][:3], COLOURS["red"][3], "Red band; cap (outside)"],
-              [*COLOURS["brass"][:3], COLOURS["brass"][3], f"{brass_names} (real brass, or painted resin to match)"],
-              [*COLOURS["matte_black"][:3], COLOURS["matte_black"][3], "Inside the tower and the cap (blocks the light)"],
-          ], widths=[16, 14, 20, 22, 28]),
-        B("p", "Physical colour samples are the master; the hex values are the design reference and the RAL "
-               "references approximate. Painted faces: smooth, no layer lines, runs or dust. Brass: even brushed grain "
-               "running round the part, clear-lacquered against tarnish."),
-        B("h2", "Fits and faces to leave unpainted"),
+          rows=[[i, s_, str(q), w + (" (optional)" if i in OPTIONAL_HARDWARE else "")]
+                for i, s_, q, w in hardware_quoted()], widths=[28, 30, 6, 36]),
+        B("p", "Supplied by us, not in your quote: " + "; ".join(f"{i} ({s_})" for i, s_, _, _ in hardware_ours())
+               + "."),
+        B("h2", "Test fit before delivery (required)"),
+        B("bullets", items=[
+            "When the parts are finished, assemble the complete kit once with the real hardware, in the order below. "
+            "Every joint should go together by hand without force, each key should find its notch, the lantern floor "
+            "should turn and lock, and the cap should twist on and off.",
+            "Tighten the screws only until snug: they go into nuts held in resin. The M5 nyloc nut: snug, then stop.",
+            "Send us photos of the assembled kit before it ships: front, back, both sides, the lantern close up and "
+            "the underside. Tell us about any joint that was tight or loose, and what you did about it.",
+            "Then take it apart and deliver it disassembled: each part wrapped or bagged on its own and labelled with "
+            "its item number and name (for example FR-10 Gallery and railing), and the hardware bagged and labelled by "
+            "size. The glass cylinder and the gallery travel in their own padded boxes.",
+            "Primer and our paint together may add about 0.15 mm a face on the faces not masked, and the fits allow "
+            "for it: keep the primer thin, and if a joint is already tight when primed it will bind once painted, so "
+            "please tell us rather than forcing it.",
+        ]),
+        B("h2", "Assembly order for the test fit"),
+        B("bullets", items=steps),
+        B("h2", "Fragile or difficult features: please flag"),
+        B("p", "Please tell us anything you think is fragile, hard to make or likely to break in finishing, the test "
+               "fit or transport, and what you would change or how you would protect it. In particular:"),
+        B("bullets", items=FRAGILE),
+        B("h2", "Fits and faces to leave bare"),
         B("p", "Each drawing shows the fit faces found in the assembled model: green faces are fits or bearing faces "
-               "and must stay unpainted (mask them); blue dashed faces are fits whose clearance already allows for "
-               "paint. Sheet 2 of each drawing lists every fit with its clearance, the fasteners and the faces to "
-               "leave unpainted."),
-        B("table", header=["Fit", "Clearance (mm)"], rows=[[a, f"{c_:g} ({b})"] for a, b, c_ in fr.FITS], widths=[60, 40]),
-        B("warn", "UNVERIFIED: the clearances are designed for printed resin with brushed paint. In brass, please "
-                  "hold the fits as drawn (the brass faces are lacquered only). A set of joint test pieces (STL) "
-                  "is included if you want to check the fits first."),
+               "and must stay bare (mask them before priming); blue dashed faces are fits whose clearance already "
+               "allows for primer and our paint. Sheet 2 of each drawing lists every fit with its clearance, the "
+               "fasteners and the faces to leave bare."),
+        B("table", header=["Fit", "Clearance (mm)"], rows=fits, widths=[60, 40]),
+        B("warn", "UNVERIFIED: the clearances are designed for printed resin, primed and then brush-painted by us. "
+                  "In brass, please hold the fits as drawn (the brass faces are lacquered only). A set of joint test "
+                  "pieces (STL) is included if you want to check the fits first."),
         B("h2", "Tolerances"),
         B("bullets", items=[
             "ISO 2768-m unless a drawing states otherwise. The STEP files are the master geometry.",
             "Fit faces: as the fits tables say. Lantern cylinder: outside diameter 50.0 +0 / -0.4, length ±0.3.",
+            f"M5 rod: {fr.ROD_LENGTH} ±0.5 mm.",
             "Threads: none in the resin parts. Screws go into hex nuts pressed into pockets in the parts. In brass you "
             "may tap the thread instead of the nut pocket; tell us.",
         ]),
@@ -927,11 +1004,11 @@ def rfq_blocks(rows: list[dict[str, str]]) -> list[Block]:
         B("h2", "What is in this pack"),
         B("bullets", items=[
             "RFQ (this document): rfq.pdf and rfq.md.",
-            "parts-list.csv: parts, materials, options, finishes, sizes and hardware.",
+            "parts-list.csv: parts, materials, options, finishes, sizes, and the hardware you supply and we supply.",
             "step/: one STEP file per part (FR-01 to FR-15), each placed upright with its underside at z = 0, "
             "and Faro_prototype_kit_assembled.step with all parts and hardware in place.",
             "drawings/: one PDF per part (sheet 1 views, fits and overall sizes; sheet 2 fits, fasteners, "
-            "unpainted faces, material options).",
+            "faces to leave bare, material options).",
             "stl/: the print-ready STL of each part (within 0.005 mm of the model), for the resin options.",
             "test-pieces/: small STL prints of each joint, to check the fits.",
         ]),
