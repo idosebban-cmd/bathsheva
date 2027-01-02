@@ -127,6 +127,9 @@ def write_readme(r: dict) -> None:
     w("")
     w("## Assembly order")
     w("")
+    w("The illustrated build manual (painting, faces to leave unpainted, brass parts, every step pictured) is "
+      "`manual/Faro_Build_Manual.pdf`, built by `scripts/resin/manual/`.")
+    w("")
     for st in fr.STEPS:
         w(f"{st['n']}. {st['text']}")
     w("")
