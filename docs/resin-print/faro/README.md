@@ -10,20 +10,20 @@ STLs in `stl/`, each centred on its axis with its bottom at z = 0 (orient them i
 
 | Part | File | Qty | Size (mm) | Resin volume (ml) | Resin | Paint |
 |---|---|---|---|---|---|---|
-| Base | `stl/faro_resin_base.stl` | 1 | 113 x 113 x 27 | 68.1 | tough resin, opaque (grey or black) | gloss black, clear coat |
+| Base | `stl/faro_resin_base.stl` | 1 | 113 x 113 x 27 | 68.1 | tough resin, opaque (grey or black) | satin black, no clear coat |
 | Bottom plate | `stl/faro_resin_base_plate.stl` | 1 | 108.6 x 108.6 x 3 | 21.8 | tough resin, opaque (grey or black) | none (under the felt) |
-| Nameplate | `stl/faro_resin_nameplate.stl` | 1 | 36.8 x 11.1 x 11.3 | 0.9 | tough resin, opaque (grey or black) | brass; lettering filled black |
-| Cream band | `stl/faro_resin_band_cream.stl` | 1 | 97 x 97 x 9 | 13.5 | tough resin, opaque (grey or black) | cream gloss |
-| Red band | `stl/faro_resin_band_red.stl` | 1 | 92 x 92 x 47.4 | 46.2 | tough resin, opaque (grey or black) | oxblood red gloss |
+| Nameplate | `stl/faro_resin_nameplate.stl` | 1 | 36.8 x 11.1 x 11.3 | 0.9 | tough resin, opaque (grey or black) | brass; FARO letters filled black |
+| Cream band | `stl/faro_resin_band_cream.stl` | 1 | 97 x 97 x 9 | 13.5 | tough resin, opaque (grey or black) | cream satin |
+| Red band | `stl/faro_resin_band_red.stl` | 1 | 92 x 92 x 47.4 | 46.2 | tough resin, opaque (grey or black) | oxblood red satin |
 | Knob | `stl/faro_resin_knob.stl` | 1 | 20 x 19.4 x 20 | 2.5 | tough resin, opaque (grey or black) | brass (emblem groove left matte) |
-| Tower | `stl/faro_resin_tower.stl` | 1 | 86.1 x 86.1 x 128 | 77.2 | tough resin, opaque (grey or black) | cream gloss outside; matte black inside |
+| Tower | `stl/faro_resin_tower.stl` | 1 | 86.1 x 86.1 x 128 | 77.2 | tough resin, opaque (grey or black) | cream satin outside; matte black inside |
 | Window sleeve | `stl/faro_resin_sleeve.stl` | 1 | 79.3 x 79.3 x 106.5 | 34.6 | clear resin, sanded (frosted) | none |
 | Light former | `stl/faro_resin_light_former.stl` | 1 | 20 x 20 x 111.8 | 26.8 | clear resin | none |
 | Gallery and railing | `stl/faro_resin_gallery.stl` | 1 | 90 x 90 x 29.7 | 46.8 | tough resin, opaque (grey or black) | brass |
 | Lantern floor | `stl/faro_resin_lantern_floor.stl` | 1 | 50.4 x 51.6 x 3 | 3.2 | tough resin, opaque (grey or black) | brass (top face only) |
 | Lantern frame | `stl/faro_resin_lantern_frame.stl` | 1 | 55 x 55 x 45.3 | 5.6 | tough resin, opaque (grey or black) | brass |
 | Lantern glass | `stl/faro_resin_lantern_glass.stl` | 1 | 50 x 50 x 35.1 | 6.5 | clear resin, sanded (frosted) | none |
-| Cap | `stl/faro_resin_cap.stl` | 1 | 71 x 71 x 42.2 | 29.0 | tough resin, opaque (grey or black) | oxblood red gloss outside; matte black inside |
+| Cap | `stl/faro_resin_cap.stl` | 1 | 71 x 71 x 42.2 | 29.0 | tough resin, opaque (grey or black) | oxblood red satin outside; matte black inside |
 | Finial | `stl/faro_resin_finial.stl` | 1 | 14 x 14 x 19.5 | 1.6 | tough resin, opaque (grey or black) | brass |
 
 ## Joint test pieces
@@ -149,6 +149,8 @@ The light former is a clear tube (Ø20 mm, bore Ø9 mm) that stands in its seat 
 ## Paint and clearances
 
 Brushed or rolled paint is allowed for at about 0.15 mm per face.
+
+Finishes: water-based satin enamel, brushed or rolled in thin coats, no spraying and no clear coat: satin black base, cream and oxblood red satin, matte black inside the tower and the cap. The kit arrives sanded and primed (the insides primed only). Brass parts: real brass, brushed and clear-lacquered, with the FARO letters filled black; or primed resin, painted gloss black and then a brush-on metallic brass.
 
 | Fit | | Clearance (mm) |
 |---|---|---|

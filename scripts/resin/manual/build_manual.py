@@ -606,8 +606,8 @@ def step3(c, number):
     ya = pg.steps(L, top - 12, col, [
         "Don't paint it. Wash off any machining oil in warm soapy water and dry it straight away.",
         "Handle it with clean cotton gloves from now on: fingerprints tarnish brass.",
-        "Nameplate: the only colour is optional black in the etched letters. Brush satin black into them and wipe "
-        "the face clean with a damp cloth before it dries.",
+        "Nameplate: the FARO letters come filled black from the supplier. If a letter is missed, brush a little "
+        "black enamel in and wipe the face clean with a damp cloth before it dries.",
         "A part that came tapped has no nut: its screw goes straight into the thread.",
         "Brass is hard, but the screws still go into nuts in resin on the other side: snug only."],
         style=BODY_XS, gap=2, num_w=20)
@@ -622,7 +622,7 @@ def step3(c, number):
         "Railing: a small soft brush, a little paint at a time; clear any paint bridging the posts with a "
         "cocktail stick while it's wet.",
         "Knob: wipe the metallic out of the emblem grooves with a damp brush, so their floors stay dull. "
-        "Nameplate: fill the letters black as for real brass.",
+        "Nameplate: brush black into the etched FARO letters and wipe the face clean before it dries.",
         "No clear coat: it dulls the metallic."],
         style=BODY_XS, gap=2, num_w=20)
     pg.checkpoint(min(ya, yb) - 18, "the brass parts look like brass: clean and unmarked if they are real, an even "
@@ -630,17 +630,23 @@ def step3(c, number):
                   "every fit face is bare.")
 
 
+ROD_BELOW_FOOT = fr.Z_RED - fr.ROD_BOTTOM      # rod sticking out below the tower's foot (at Z_RED) after step 2
+ROD_UNDER_RIM = fr.Z_T1 - fr.ROD_TOP           # its top end below the tower's rim
 ASSEMBLY = [  # (title, text, image); the order and the fasteners are faro_resin.STEPS
     ("Captive nuts", "Push every nut into its slot, flats first, with a fingertip or a small screwdriver until its "
      "hole lines up: 4 x M3 in the base bosses and 1 x M3 in the nameplate column; 1 x M3 in the red band (knob); "
      "3 x M3 in the tower columns; 3 x M2.5 in the gallery lugs; 1 x M2 in the finial stem. Press one M5 nut up "
      "into the hex pocket under the tower spider.", "06_01_nuts"),
     ("Rod onto the tower", f"Lay the tower on its side so both ends are in view. Thread the {fr.ROD_LENGTH} mm rod "
-     "down through the spider into the pocketed nut until 1.6 mm shows above the top nut's place. Add a large "
-     "washer and the second M5 nut, and tighten with the 8 mm socket: the rod is now clamped by a nut each side.",
+     "down through the spider into the pocketed nut, add a large washer and the second M5 nut on top, and tighten "
+     "with the 8 mm socket. <b>Check with a ruler:</b> held against the tower's foot, "
+     f"<b>{ROD_BELOW_FOOT:.1f} mm</b> of rod sticks out below it ({ROD_BELOW_FOOT - 0.5:.1f} to "
+     f"{ROD_BELOW_FOOT + 0.5:.1f}); laid across the top rim, the ruler clears the rod end by about "
+     f"{ROD_UNDER_RIM:.1f} mm. If not, loosen the top nut, turn the rod, and tighten again.",
      "06_02_rod"),
     ("Window sleeve", "Slide the frosted sleeve into the tower from the bottom, over the rod, until it stops under "
-     "the spider. It covers all five windows.", "06_03_sleeve"),
+     "the spider. It covers all five windows. (Or leave it out until step 8 and stand it on the red band there.)",
+     "06_03_sleeve"),
     ("Nameplate", "Base upside down, bottom plate off. Push the nameplate's tab through the slot in the base front, "
      "letters upright. From below, drive the M3 x 16 cap screw up through the column and the tab into its nut "
      "(2.5 mm hex key). Snug only.", "06_04_nameplate"),
@@ -652,9 +658,10 @@ ASSEMBLY = [  # (title, text, image); the order and the fasteners are faro_resin
      "and the spigot into its nut (2.5 mm hex key). Snug only.", "06_06_knob"),
     ("Fairy lights", "Stand the light former in its seat on the baffle, feed the lights in through the rear port "
      "and wind them up the former. Overleaf in detail.", "06_07_lights"),
-    ("Tower", "Lower the tower, with its rod and sleeve, straight down over the former. The rod goes into the "
-     "former's lead-in and on through the baffle and the base; the red band's key tab finds the notch in the "
-     "tower's foot.", "06_08_tower"),
+    ("Tower", "Only the spider above holds the sleeve, so it slides out of the foot once the tower is upright. "
+     "Easiest: stand the sleeve on the red band's spigot ring first, over the former, then lower the tower straight "
+     "down over it. Or press the sleeve up with two fingers through the foot and let go only as the foot meets the "
+     "spigot. The rod goes down through the former, the baffle and the base; the key tab finds the foot's notch.", "06_08_tower"),
     ("Tighten the stack", "Stand the whole stack upside down on the tower's rim: the rod end, the top nut and the "
      "columns are all below the rim, so it stands flat. Fit a large washer and the nyloc nut on the rod end and "
      "tighten with the 8 mm socket until snug.", "06_09_nyloc"),
